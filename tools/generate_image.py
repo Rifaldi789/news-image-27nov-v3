@@ -606,8 +606,14 @@ def build():
     box_w = (W - 16 - label_w) / 6
     for i, (num, lab) in enumerate(DATA_STRIP):
         x0 = 8 + label_w + i * box_w
-        if i:
-            d.line([(x0, strip_y0 + 6), (x0, strip_y1 - 6)], fill=(70, 100, 130), width=1)
+        # raised 3D box: soft shadow, lighter face, gold border, top bevel
+        bx0, bx1 = x0 + 4, x0 + box_w - 4
+        by0, by1 = strip_y0 + 4, strip_y1 - 4
+        soft_shadow(img, (bx0, by0, bx1, by1), radius=6, offset=(2, 3), alpha=110, blur=2)
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([bx0, by0, bx1, by1], radius=6, fill=(44, 76, 106),
+                            outline=GOLD, width=1)
+        d.line([(bx0 + 5, by0 + 1), (bx1 - 5, by0 + 1)], fill=(150, 195, 225))
         nf = font(SANS_B, 19)
         d.text((x0 + (box_w - d.textlength(num, font=nf)) / 2, strip_y0 + 7), num, font=nf,
                fill=(255, 255, 255))
